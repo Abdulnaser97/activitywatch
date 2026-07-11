@@ -76,7 +76,12 @@
           src =
             let
               filesets = lib.fileset.unions (
-                [ ./pyproject.toml ./poetry.lock ./Makefile ./aw.spec ]
+                [
+                  ./pyproject.toml
+                  ./poetry.lock
+                  ./Makefile
+                  ./aw.spec
+                ]
                 ++ map (name: ./${name}) (awSubmodules ++ awExtras)
               );
             in
@@ -114,14 +119,16 @@
             else
               null;
 
-          activitywatchPythonEnv = pkgs.${pythonVersion}.withPackages (ps: with ps; [
-            urllib3
-            pytest
-            pytest-cov
-            pytest-benchmark
-            mypy
-            psutil
-          ]);
+          activitywatchPythonEnv = pkgs.${pythonVersion}.withPackages (
+            ps: with ps; [
+              urllib3
+              pytest
+              pytest-cov
+              pytest-benchmark
+              mypy
+              psutil
+            ]
+          );
 
           runtimeDeps = with pkgs; [
             libsForQt5.qtbase
@@ -149,74 +156,70 @@
             };
           };
 
-          packages =
-            {
-              default = pkgs.symlinkJoin {
-                name = "activitywatch-${version}";
-                paths = [
-                  pkgs.${pythonVersion}
-                  activitywatchPythonEnv
-                ] ++ lib.optional (aw-server-rust != null) aw-server-rust;
-                meta = with lib; {
-                  description = "ActivityWatch — automated time tracker";
-                  homepage = "https://activitywatch.net";
-                  license = licenses.mpl20;
-                  mainProgram = "aw-qt";
-                  platforms = platforms.linux ++ platforms.darwin;
-                };
+          packages = {
+            default = pkgs.symlinkJoin {
+              name = "activitywatch-${version}";
+              paths = [
+                pkgs.${pythonVersion}
+                activitywatchPythonEnv
+              ]
+              ++ lib.optional (aw-server-rust != null) aw-server-rust;
+              meta = with lib; {
+                description = "ActivityWatch — automated time tracker";
+                homepage = "https://activitywatch.net";
+                license = licenses.mpl20;
+                mainProgram = "aw-qt";
+                platforms = platforms.linux ++ platforms.darwin;
               };
-            }
-            // lib.optionalAttrs (aw-server-rust != null) {
-              aw-server-rust = aw-server-rust;
             };
+          }
+          // lib.optionalAttrs (aw-server-rust != null) {
+            inherit aw-server-rust;
+          };
 
           devShells = {
             default = pkgs.mkShell {
-              packages =
-                [
-                  pkgs.${pythonVersion}
-                ]
-                ++ (
-                  with pkgs;
-                  [
-                    poetry
+              packages = [
+                pkgs.${pythonVersion}
+              ]
+              ++ (with pkgs; [
+                poetry
 
-                    # Node.js (for web UI)
-                    nodejs_22
+                # Node.js (for web UI)
+                nodejs_22
 
-                    # Build tools
-                    pkg-config
-                    gcc
+                # Build tools
+                pkg-config
+                gcc
 
-                    # Qt dependencies
-                    libsForQt5.qtbase
-                    libsForQt5.qtwayland
-                    libsForQt5.qtx11extras
+                # Qt dependencies
+                libsForQt5.qtbase
+                libsForQt5.qtwayland
+                libsForQt5.qtx11extras
 
-                    # X11/dev libraries
-                    xorg.libxcb
-                    xorg.libX11
-                    xorg.libXcursor
-                    xorg.libXext
-                    xorg.libXfixes
-                    xorg.libXft
-                    xorg.libXi
-                    xorg.libXrandr
-                    xorg.libXrender
-                    fontconfig.lib
-                    freetype
-                    openssl
+                # X11/dev libraries
+                xorg.libxcb
+                xorg.libX11
+                xorg.libXcursor
+                xorg.libXext
+                xorg.libXfixes
+                xorg.libXft
+                xorg.libXi
+                xorg.libXrandr
+                xorg.libXrender
+                fontconfig.lib
+                freetype
+                openssl
 
-                    # Linting & formatting
-                    ruff
-                    mypy
+                # Linting & formatting
+                ruff
+                mypy
 
-                    # Tools
-                    git
-                    jq
-                  ]
-                )
-                ++ lib.optional (aw-server-rust != null) rustToolchain;
+                # Tools
+                git
+                jq
+              ])
+              ++ lib.optional (aw-server-rust != null) rustToolchain;
 
               LD_LIBRARY_PATH = lib.makeLibraryPath runtimeDeps;
 
@@ -230,7 +233,8 @@
             ci = pkgs.mkShellNoCC {
               packages = [
                 pkgs.${pythonVersion}
-              ] ++ (with pkgs; [
+              ]
+              ++ (with pkgs; [
                 poetry
                 nodejs_22
                 pkg-config
@@ -255,12 +259,15 @@
           name = "activitywatch-${final.lib.substring 0 7 (self.rev or self.dirtyRev or "dev")}";
           paths = [
             final.python312
-            final.python312.withPackages (ps: with ps; [
-              urllib3
-              pytest
-              pytest-cov
-              mypy
-            ])
+            final.python312.withPackages
+            (
+              ps: with ps; [
+                urllib3
+                pytest
+                pytest-cov
+                mypy
+              ]
+            )
           ];
           meta = with final.lib; {
             description = "ActivityWatch — automated time tracker";
