@@ -64,43 +64,43 @@ All data stays on **your machine**. No cloud, no accounts, no telemetry. You own
 
 ## Why ActivityWatch?
 
-| Problem | ActivityWatch's answer |
-|---|---|
-| Privacy concerns | All data stored locally, open source, fully auditable |
-| Manual time tracking | Fully automatic — install and forget |
-| Hard to extend | REST API, client libraries, plugin ecosystem |
-| Platform lock-in | Windows, macOS, Linux (and Android) |
-| Low data resolution | Stores raw events, queryable with a built-in query language |
+| Problem              | ActivityWatch's answer                                      |
+| -------------------- | ----------------------------------------------------------- |
+| Privacy concerns     | All data stored locally, open source, fully auditable       |
+| Manual time tracking | Fully automatic — install and forget                        |
+| Hard to extend       | REST API, client libraries, plugin ecosystem                |
+| Platform lock-in     | Windows, macOS, Linux (and Android)                         |
+| Low data resolution  | Stores raw events, queryable with a built-in query language |
 
 ### Feature comparison
 
 **Basics**
 
-| | Owns data | GUI | Sync | Open source |
-|---|:---:|:---:|:---:|:---:|
-| **ActivityWatch** | ✅ | ✅ | [WIP][sync], decentralized | ✅ |
-| [Selfspy] | ✅ | ❌ | ❌ | ✅ |
-| [ulogme] | ✅ | ✅ | ❌ | ✅ |
-| [RescueTime] | ❌ | ✅ | Centralized | ❌ |
-| [WakaTime] | ❌ | ✅ | Centralized | Clients only |
+|                   | Owns data | GUI |            Sync            | Open source  |
+| ----------------- | :-------: | :-: | :------------------------: | :----------: |
+| **ActivityWatch** |    ✅     | ✅  | [WIP][sync], decentralized |      ✅      |
+| [Selfspy]         |    ✅     | ❌  |             ❌             |      ✅      |
+| [ulogme]          |    ✅     | ✅  |             ❌             |      ✅      |
+| [RescueTime]      |    ❌     | ✅  |        Centralized         |      ❌      |
+| [WakaTime]        |    ❌     | ✅  |        Centralized         | Clients only |
 
 **Platforms**
 
-| | Windows | macOS | Linux | Android |
-|---|:---:|:---:|:---:|:---:|
-| **ActivityWatch** | ✅ | ✅ | ✅ | ✅ |
-| Selfspy | ✅ | ✅ | ✅ | ❌ |
-| ulogme | ❌ | ✅ | ✅ | ❌ |
-| RescueTime | ✅ | ✅ | ✅ | ✅ |
+|                   | Windows | macOS | Linux | Android |
+| ----------------- | :-----: | :---: | :---: | :-----: |
+| **ActivityWatch** |   ✅    |  ✅   |  ✅   |   ✅    |
+| Selfspy           |   ✅    |  ✅   |  ✅   |   ❌    |
+| ulogme            |   ❌    |  ✅   |  ✅   |   ❌    |
+| RescueTime        |   ✅    |  ✅   |  ✅   |   ✅    |
 
 **Tracking capabilities**
 
-| | App & Window | AFK | Browser ext. | Editor plugins | Extensible |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **ActivityWatch** | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Selfspy | ✅ | ✅ | ❌ | ❌ | ❌ |
-| RescueTime | ✅ | ✅ | ✅ | ❌ | ❌ |
-| WakaTime | ❌ | ✅ | ✅ | ✅ | Editors only |
+|                   | App & Window | AFK | Browser ext. | Editor plugins |  Extensible  |
+| ----------------- | :----------: | :-: | :----------: | :------------: | :----------: |
+| **ActivityWatch** |      ✅      | ✅  |      ✅      |       ✅       |      ✅      |
+| Selfspy           |      ✅      | ✅  |      ❌      |       ❌       |      ❌      |
+| RescueTime        |      ✅      | ✅  |      ✅      |       ❌       |      ❌      |
+| WakaTime          |      ❌      | ✅  |      ✅      |       ✅       | Editors only |
 
 For the complete list of watchers and integrations, see [the documentation](https://docs.activitywatch.net/en/latest/watchers.html).
 
@@ -160,19 +160,19 @@ graph TD;
 
 ### Components
 
-| Component | Language | Description |
-|---|---|---|
-| [`aw-server`][aw-server] | Python | Default server — REST API, datastore, and query engine |
-| [`aw-server-rust`][aw-server-rust] | Rust | High-performance server implementation (planned default) |
-| [`aw-webui`][aw-webui] | TypeScript/Vue | Web dashboard for visualizing activity data |
-| [`aw-qt`][aw-qt] | Python | System tray app that manages all components |
-| [`aw-watcher-window`][aw-watcher-window] | Python | Tracks active application and window title |
-| [`aw-watcher-afk`][aw-watcher-afk] | Python | Detects AFK state from keyboard/mouse input |
-| [`aw-watcher-input`][aw-watcher-input] | Python | Collects keyboard/mouse input statistics |
-| [`aw-watcher-web`][aw-watcher-web] | JS | Browser extension tracking active tab and URL |
-| [`aw-notify`][aw-notify] | Python | Desktop notifications based on activity rules |
-| [`aw-core`][aw-core] | Python | Core library with shared data models and utilities |
-| [`aw-client`][aw-client] | Python | Client library for the REST API |
+| Component                                | Language       | Description                                              |
+| ---------------------------------------- | -------------- | -------------------------------------------------------- |
+| [`aw-server`][aw-server]                 | Python         | Default server — REST API, datastore, and query engine   |
+| [`aw-server-rust`][aw-server-rust]       | Rust           | High-performance server implementation (planned default) |
+| [`aw-webui`][aw-webui]                   | TypeScript/Vue | Web dashboard for visualizing activity data              |
+| [`aw-qt`][aw-qt]                         | Python         | System tray app that manages all components              |
+| [`aw-watcher-window`][aw-watcher-window] | Python         | Tracks active application and window title               |
+| [`aw-watcher-afk`][aw-watcher-afk]       | Python         | Detects AFK state from keyboard/mouse input              |
+| [`aw-watcher-input`][aw-watcher-input]   | Python         | Collects keyboard/mouse input statistics                 |
+| [`aw-watcher-web`][aw-watcher-web]       | JS             | Browser extension tracking active tab and URL            |
+| [`aw-notify`][aw-notify]                 | Python         | Desktop notifications based on activity rules            |
+| [`aw-core`][aw-core]                     | Python         | Core library with shared data models and utilities       |
+| [`aw-client`][aw-client]                 | Python         | Client library for the REST API                          |
 
 [aw-server]: https://github.com/ActivityWatch/aw-server
 [aw-server-rust]: https://github.com/ActivityWatch/aw-server-rust
