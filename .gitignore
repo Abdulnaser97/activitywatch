@@ -53,6 +53,11 @@ ehthumbs.db
 *.tmp
 *.temp
 
+## Buildflow artifacts
+audit-log.*
+workflow-audit-log.*
+.buildflow-workflow-baseline.json
+
 ## Reports and coverage
 /coverage
 reports/
@@ -72,7 +77,7 @@ node_modules/
 .eslintcache
 .cache/
 .parcel-cache/
-npm-debug.log*
+pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*

@@ -22,6 +22,6 @@ jobs:
     if: github.event.workflow_run.conclusion == 'success' && github.actor == 'dependabot[bot]'
 
     steps:
-      - uses: ridedott/merge-me-action@v2
+      - uses: ridedott/merge-me-action@543b87952b49a435339b9bcc65ac6145ac6d584e # v2
         with:
           GITHUB_TOKEN: ${{ secrets.AWBOT_GH_TOKEN }}
