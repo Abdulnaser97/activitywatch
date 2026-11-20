@@ -25,12 +25,6 @@ from pathlib import Path
 from subprocess import PIPE, STDOUT
 from subprocess import run as _run
 from time import sleep
-from typing import (
-    Dict,
-    List,
-    Optional,
-    Tuple,
-)
 
 import requests
 
@@ -133,7 +127,7 @@ class Commit:
         s = re.sub(r"(?<!`)<([^>]+)>(?!`)", r"`<\1>`", s)
         return s
 
-    def parse_type(self) -> Optional[Tuple[str, str]]:
+    def parse_type(self) -> tuple[str, str] | None:
         # Needs to handle '!' indicating breaking change
         match = re.search(r"^(\w+)(\((.+)\))?[!]?:", self.msg)
         if match:
@@ -144,12 +138,12 @@ class Commit:
         return None
 
     @property
-    def type(self) -> Optional[str]:
+    def type(self) -> str | None:
         _type, _ = self.parse_type() or (None, None)
         return _type
 
     @property
-    def subtype(self) -> Optional[str]:
+    def subtype(self) -> str | None:
         _, subtype = self.parse_type() or (None, None)
         return subtype
 
@@ -200,9 +194,9 @@ def summary_repo(
     org: str,
     repo: str,
     path: str,
-    commit_range: Tuple[str, str],
-    filter_types: List[str],
-    repo_order: List[str],
+    commit_range: tuple[str, str],
+    filter_types: list[str],
+    repo_order: list[str],
 ) -> str:
     if commit_range[1] == "0000000":
         # Happens when a submodule has been removed
@@ -316,7 +310,7 @@ def summary_repo(
 
 
 # FIXME: Doesn't work, messy af, just gonna have to remove the aw-webui section by hand
-def remove_duplicates(s: List[str], minlen=10, only_sections=True) -> List[str]:
+def remove_duplicates(s: list[str], minlen=10, only_sections=True) -> list[str]:
     """
     Removes the longest sequence of repeated elements (they don't have to be adjacent), if sequence if longer than `minlen`.
     Preserves order of elements.
@@ -324,7 +318,7 @@ def remove_duplicates(s: List[str], minlen=10, only_sections=True) -> List[str]:
     if len(s) < minlen:
         return s
     out = []
-    longest: List[str] = []
+    longest: list[str] = []
     for i in range(len(s)):
         if i == 0 or s[i] not in out:
             # Not matching any previous line,
@@ -354,10 +348,10 @@ def build(
     org: str,
     repo: str,
     project_name: str,
-    commit_range: Tuple[str, str],
+    commit_range: tuple[str, str],
     output_path: str,
-    repo_order: List[str],
-    filter_types: Optional[List[str]] = None,
+    repo_order: list[str],
+    filter_types: list[str] | None = None,
     add_version_header: bool = False,
 ):
     # provides a commit summary for the repo and subrepos, recursively looking up subrepos
@@ -398,7 +392,7 @@ Changes since {since}:
 
 Thanks to everyone who contributed to this release:
 
-{', '.join(('@' + username for username in usernames))}"""
+{", ".join("@" + username for username in usernames)}"""
 
     # Header starts here
     logger.info("Building final output")
@@ -441,7 +435,7 @@ See the [getting started guide in the documentation](https://docs.activitywatch.
     print(f"Wrote {len(output.splitlines())} lines to {output_path}")
 
 
-def _resolve_email(email: str) -> Optional[str]:
+def _resolve_email(email: str) -> str | None:
     if "users.noreply.github.com" in email:
         username = email.split("@")[0]
         if "+" in username:
@@ -500,7 +494,7 @@ def get_all_contributors() -> set[str]:
     filename = script_dir / "changelog_contributors.csv"
 
     # mapping from username to one or more emails
-    usernames: Dict[str, set] = defaultdict(set)
+    usernames: dict[str, set] = defaultdict(set)
 
     # some hardcoded ones, some that don't resolve...
     usernames["erikbjare"] |= {"erik.bjareholt@gmail.com", "erik@bjareho.lt"}

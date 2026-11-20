@@ -7,6 +7,6 @@
 
 SUBMODULES=$(git submodule | sed -r -e 's/^[ \+][a-z0-9]+ //g' -e 's/ \(.*\)//g')
 for module in $SUBMODULES; do
-    branch=$(git --git-dir=$module/.git rev-parse --abbrev-ref HEAD)
-    printf "%-20s %-30s\n" "$module" "$branch"
+	branch=$(git --git-dir=$module/.git rev-parse --abbrev-ref HEAD)
+	printf "%-20s %-30s\n" "$module" "$branch"
 done

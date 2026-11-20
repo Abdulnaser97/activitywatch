@@ -16,7 +16,7 @@ PKGDIR="activitywatch_$VERSION_NUM"
 sudo apt-get install sed jdupes wget
 
 if [ -d "PKGDIR" ]; then
-    sudo rm -rf $PKGDIR
+	sudo rm -rf $PKGDIR
 fi
 
 # .deb meta files

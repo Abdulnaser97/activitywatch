@@ -1,8 +1,8 @@
+import logging
 import os
 import re
-from datetime import datetime
 from collections import defaultdict
-import logging
+from datetime import datetime
 
 import aw_core
 
@@ -20,7 +20,7 @@ def get_filepaths():
 
 
 def collect():
-    matched_lines = defaultdict(lambda: [])
+    matched_lines = defaultdict(list)
     for filepath in sorted(get_filepaths()):
         with open(filepath, "r") as f:
             log = f.read()
@@ -32,7 +32,7 @@ def collect():
     return matched_lines
 
 
-_date_reg_exp = re.compile('\d{4}-\d{2}-\d{2}')
+_date_reg_exp = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 today = datetime.now()
@@ -42,10 +42,12 @@ def line_age(line):
     """Returns line age in days"""
     match = _date_reg_exp.search(line)
     if not match:
-        logging.warning("Line had no date, avoid multiple line messages in logs. Line will have its age set to zero.")
+        logging.warning(
+            "Line had no date, avoid multiple line messages in logs. Line will have its age set to zero."
+        )
         return 0
     else:
-        dt = datetime.strptime(match.group(), '%Y-%m-%d')
+        dt = datetime.strptime(match.group(), "%Y-%m-%d")
         td = today - dt
         return td.days
 
@@ -66,14 +68,14 @@ def main(exclude_testing: bool = False, limit_days: int = 10, limit_lines: int =
 
         if lines:
             print("-" * 50)
-            print("File: {}".format(filename))
+            print(f"File: {filename}")
 
             # Print lines up to the limit
             for line in lines[:limit_lines]:
                 print("  " + line)
 
             if limit_lines < len(lines):
-                print("Showing {} out of {} lines".format(limit_lines, len(lines)))
+                print(f"Showing {limit_lines} out of {len(lines)} lines")
 
 
 if __name__ == "__main__":

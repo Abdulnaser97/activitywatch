@@ -58,40 +58,8 @@
         }:
         let
           pythonVersion = "python312";
-          pythonPkgs = pkgs.${pythonVersion}.pkgs;
 
           version = self.rev or self.dirtyRev or "dev";
-
-          awSubmodules = [
-            "aw-core"
-            "aw-client"
-            "aw-server"
-            "aw-qt"
-            "aw-watcher-afk"
-            "aw-watcher-window"
-          ];
-
-          awExtras = [
-            "aw-notify"
-            "aw-watcher-input"
-          ];
-
-          src =
-            let
-              filesets = lib.fileset.unions (
-                [
-                  ./pyproject.toml
-                  ./poetry.lock
-                  ./Makefile
-                  ./aw.spec
-                ]
-                ++ map (name: ./${name}) (awSubmodules ++ awExtras)
-              );
-            in
-            lib.fileset.toSource {
-              root = ./.;
-              fileset = filesets;
-            };
 
           rustToolchain =
             let

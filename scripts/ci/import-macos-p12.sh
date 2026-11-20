@@ -7,7 +7,7 @@ export KEY_CHAIN=build.keychain
 export CERTIFICATE_P12=aw_certificate.p12
 
 # Recreate the certificate from the secure environment variable
-echo $CERTIFICATE_MACOS_P12_BASE64 | base64 --decode > $CERTIFICATE_P12
+echo $CERTIFICATE_MACOS_P12_BASE64 | base64 --decode >$CERTIFICATE_P12
 
 #create a keychain
 security -v create-keychain -p travis $KEY_CHAIN

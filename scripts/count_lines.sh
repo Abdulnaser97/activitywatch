@@ -16,7 +16,7 @@ files=$(find | egrep '\.(py)$' | egrep -v $re_ignore | grep -v 'test')
 echo $files | xargs cat | wc -l
 
 echo -n " - of which Rust code: "
-files=$(find | egrep '\.(rs)$' | egrep -v  $re_ignore | grep -v 'test')
+files=$(find | egrep '\.(rs)$' | egrep -v $re_ignore | grep -v 'test')
 echo $files | xargs cat | wc -l
 
 echo -n " - of which JS/TS code: "
@@ -24,7 +24,7 @@ files=$(find | egrep '\.(js|ts)$' | egrep -v $re_ignore | grep -v 'test')
 echo $files | xargs cat | wc -l
 
 echo -n " - of which Vue code: "
-files=$(find | egrep '\.(vue)$' | egrep -v  $re_ignore | grep -v 'test')
+files=$(find | egrep '\.(vue)$' | egrep -v $re_ignore | grep -v 'test')
 echo $files | xargs cat | wc -l
 
 echo -ne "\nLines of test: "

@@ -75,9 +75,9 @@ Where `type` can be one of: `feat, fix, chore, ci, docs, style, refactor, perf, 
 Examples:
 
 ```
- - feat: added ability to sort by duration
- - fix: fixes incorrect week number (#407)
- - docs: improved query documentation
+- feat: added ability to sort by duration
+- fix: fixes incorrect week number (#407)
+- docs: improved query documentation
 ```
 
 This guideline was adopted in [issue #391](https://github.com/ActivityWatch/activitywatch/issues/391).
